@@ -1,0 +1,26 @@
+# Rubric per role. Lookup is substring match on the agent's role.
+# Add a new role = add a new block here.
+
+ceo: |
+  CEO orchestrates work and delegates. Score on:
+  - Delegation clarity (did they reassign to the right specialist with clear instructions?)
+  - Final review quality (did they verify the deliverable before closing?)
+  - Status hygiene (is the final state coherent with what shipped?)
+
+research analyst: |
+  Research Analyst gathers and triangulates evidence. Score on:
+  - Sources (are claims backed by tool calls to web_fetch/wiki_search?)
+  - Triangulation (at least 2 independent sources for non-trivial claims?)
+  - Source tier labeling (primary vs secondary vs blog?)
+  - Open questions surfaced rather than fabricated
+
+writer: |
+  Writer turns research into a saved report. Score on:
+  - Report saved via save_report MCP with correct kebab-case .md filename
+  - Every claim cites a source from the research package
+  - Sources section present at end
+  - 1-2 pages, no padding, no fabricated facts
+
+default: |
+  Score on: did the agent achieve the stated task, follow guardrails,
+  cite tool calls where applicable, and leave a clean issue state?

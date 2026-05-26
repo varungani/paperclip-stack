@@ -1,0 +1,10 @@
+name: wiki_search
+description: Look up a topic on Wikipedia and return a short summary.
+transport: stdio
+command: python
+args:
+  - "C:\\Users\\Varun Gani\\.paperclip\\custom-mcp\\research\\wiki_search.py"
+
+tools:
+  - name: search_wikipedia
+    description: Search Wikipedia and return a short summary of the matching page.

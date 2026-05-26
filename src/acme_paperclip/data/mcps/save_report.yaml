@@ -1,0 +1,12 @@
+name: save_report
+description: Save markdown reports to the .paperclip/reports/ folder.
+transport: stdio
+command: python
+args:
+  - "C:\\Users\\Varun Gani\\.paperclip\\custom-mcp\\research\\save_report.py"
+
+tools:
+  - name: save_markdown
+    description: Save markdown content to a file in the reports folder.
+  - name: list_reports
+    description: List markdown files in the reports folder.

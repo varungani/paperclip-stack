@@ -1,0 +1,52 @@
+# Paperclip MCP definition.
+#
+# Source-of-truth declaration for one MCP server. The Paperclip MCP loader
+# (showcase/paperclip-mcp/paperclip-mcp.py) reads files like this from
+# .paperclip/mcps/ and translates them into per-runtime configurations
+# (Claude Code, OpenAI / Codex, Gemini, etc.).
+#
+# A single .yaml here works for every AI runtime your company uses.
+# Switching runtimes does NOT mean rewriting your MCP integration —
+# only the loader's --runtime flag changes.
+
+name: demo
+description: |
+  Verification MCP. Two trivial tools used to prove custom-MCP integration
+  works end-to-end with Paperclip agents on every supported runtime.
+
+# How the MCP server runs.
+# transport: stdio  → Paperclip / runtime spawns the command on demand
+# transport: http   → Paperclip / runtime connects to a long-running URL
+transport: stdio
+
+# For stdio: the command line that launches the MCP server.
+command: python
+args:
+  - "C:\\Users\\Varun Gani\\.paperclip\\custom-mcp\\demo_mcp.py"
+
+# For HTTP transport (uncomment instead of `command`/`args`):
+# url: http://localhost:9100/mcp
+
+# Tools exposed by this MCP. The runtime layer doesn't actually need this —
+# the MCP server self-describes via the protocol. We list them here so the
+# Paperclip UI / loader can show them without spawning the server.
+tools:
+  - name: add_numbers
+    description: Add two numbers together. (a, b) -> a + b.
+  - name: reverse_string
+    description: Reverse a string. (s) -> s reversed.
+
+# Optional: per-runtime overrides. Most MCPs don't need any of this; the
+# loader picks sensible defaults.
+runtimes:
+  claude:
+    scope: user                      # ~/.claude.json scope to write into
+  openai:
+    bridge: mcp-bridge               # adapter to use for OpenAI / Codex
+  gemini:
+    bridge: mcp-bridge               # adapter to use for Gemini
+
+# Optional: which agents should default to having this MCP attached.
+# The loader doesn't enforce this — it's a hint for the UI.
+default_agents:
+  - ebdd300c-4953-48fc-a504-18a452c6d8cc   # CEO of company a1bb8329-...

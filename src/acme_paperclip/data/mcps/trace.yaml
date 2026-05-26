@@ -1,0 +1,12 @@
+name: trace
+description: Log agent reasoning and tool sequences as JSONL for trajectory eval.
+transport: stdio
+command: python
+args:
+  - "C:\\Users\\Varun Gani\\.paperclip\\custom-mcp\\research\\trace.py"
+
+tools:
+  - name: log_step
+    description: Log one step of your work — step name, reasoning, tools used, status.
+  - name: list_traces
+    description: List trace files written so far.

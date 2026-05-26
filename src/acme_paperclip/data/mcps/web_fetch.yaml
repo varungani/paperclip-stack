@@ -1,0 +1,10 @@
+name: web_fetch
+description: Fetch the visible text content of a public URL.
+transport: stdio
+command: python
+args:
+  - "C:\\Users\\Varun Gani\\.paperclip\\custom-mcp\\research\\web_fetch.py"
+
+tools:
+  - name: fetch_url
+    description: Fetch a URL and return its visible text content (truncated).
